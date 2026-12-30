@@ -98,10 +98,12 @@ class Task(Base):
         onupdate=datetime.utcnow,
         nullable=False,
     )
+    tags: Mapped[str | None] = mapped_column(String(200), nullable=True)  # Comma-separated tags
 
     project: Mapped["Project"] = relationship(back_populates="tasks")
     status: Mapped["TaskStatus | None"] = relationship(back_populates="tasks")
     assignee: Mapped["User | None"] = relationship()
+
 
 
 class TimelineEvent(Base):
@@ -119,4 +121,3 @@ class TimelineEvent(Base):
 
     project: Mapped["Project"] = relationship(back_populates="timeline_events")
 
- 

@@ -51,6 +51,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 @app.get("/ping")
 def read_root():
+    print("Received ping request")
     return {"message": "FastAPI running via Docker 🎉"}
 
 
